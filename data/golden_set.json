@@ -1,0 +1,198 @@
+[
+  {
+    "id": "T01",
+    "category": "typical",
+    "raw_note": "Обновили время жизни access-токена в auth-service с 15 до 10 минут и добавили новую роль auditor в RBAC.",
+    "expected_articles": [
+      "services/auth-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "services/auth-service.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T02",
+    "category": "typical",
+    "raw_note": "В биллинге добавили поддержку частичного возврата (partial refund) через ЮKassa с обязательным Idempotency-Key.",
+    "expected_articles": [
+      "services/billing-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "services/billing-service.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T03",
+    "category": "typical",
+    "raw_note": "Перенесли время запуска ночного Airflow DAG выгрузки в ClickHouse с 03:00 на 02:30 UTC и добавили витрину удержания.",
+    "expected_articles": [
+      "pipelines/etl-analytics.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "pipelines/etl-analytics.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T04",
+    "category": "typical",
+    "raw_note": "В GitHub Actions добавили шаг проверки уязвимостей Docker-образа через Trivy перед выкаткой на staging.",
+    "expected_articles": [
+      "pipelines/ci-cd-deploy.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "pipelines/ci-cd-deploy.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T05",
+    "category": "typical",
+    "raw_note": "Увеличили время резерва товаров на складе в catalog-service с 15 до 20 минут при оформлении заказа.",
+    "expected_articles": [
+      "services/catalog-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "services/catalog-service.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T06",
+    "category": "typical",
+    "raw_note": "Поменяли провайдера транзакционных писем с Postmark на Resend и увеличили число попыток в retry-очереди уведомлений до 5.",
+    "expected_articles": [
+      "services/notification-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "services/notification-service.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T07",
+    "category": "typical",
+    "raw_note": "Уточнили SLO по P95 времени ответа checkout до 350 мс и добавили новый дашборд в Grafana.",
+    "expected_articles": [
+      "onboarding/monitoring-alerts.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "onboarding/monitoring-alerts.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "T08",
+    "category": "typical",
+    "raw_note": "Для новых бэкендеров заменили WireGuard VPN на Tailscale и обновили команду сидирования БД в docker compose.",
+    "expected_articles": [
+      "onboarding/onboarding-checklist.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "onboarding/onboarding-checklist.md найдена в top-3 и action == 'update'"
+  },
+  {
+    "id": "H01",
+    "category": "hard",
+    "raw_note": "Наконец закрыли задачу с падением мобилки на главном экране из-за 429 ошибок: заменили скользящее окно в Kong на token bucket с отдельными лимитами на чтение и запись.",
+    "expected_articles": [
+      "architecture/api-gateway.md",
+      "tech-debt/rate-limit-debt.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "Обе статьи (api-gateway.md и rate-limit-debt.md) найдены в top-3 или через 1-hop wikilinks"
+  },
+  {
+    "id": "H02",
+    "category": "hard",
+    "raw_note": "Починили потерю колбэков от платёжного шлюза при 502/504: теперь события уходят в асинхронную очередь с экспоненциальной задержкой и DLQ, а в Графану повесили алерт на непустую очередь.",
+    "expected_articles": [
+      "tech-debt/retry-policy-debt.md",
+      "services/billing-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "retry-policy-debt.md и billing-service.md найдены в итоговом контексте (top-3 + wikilinks)"
+  },
+  {
+    "id": "H03",
+    "category": "hard",
+    "raw_note": "Разбили гигантскую таблицу истории статусов заказов на месячные секции, а старые данные старше года начали складывать в холодный S3-бакет.",
+    "expected_articles": [
+      "tech-debt/db-sharding-debt.md",
+      "architecture/data-storage.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "db-sharding-debt.md и data-storage.md найдены в итоговом контексте"
+  },
+  {
+    "id": "H04",
+    "category": "hard",
+    "raw_note": "Добавили промежуточный статус PACKING между оплатой и отправкой курьеру, теперь клиенту уходит отдельное сообщение в Телеграм, когда заказ собран.",
+    "expected_articles": [
+      "pipelines/order-pipeline.md",
+      "services/notification-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "order-pipeline.md и notification-service.md найдены в итоговом контексте"
+  },
+  {
+    "id": "H05",
+    "category": "hard",
+    "raw_note": "Ускорили разбор ночных аварий: дежурный должен реагировать на критические поломки за 5 минут, а отчёт по итогам без поиска виноватых нужно сдать за сутки.",
+    "expected_articles": [
+      "onboarding/incident-runbook.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "incident-runbook.md найдена в top-3 (синонимы: авария -> инцидент, отчёт без поиска виноватых -> blameless postmortem)"
+  },
+  {
+    "id": "H06",
+    "category": "hard",
+    "raw_note": "Увеличили срок хранения снапшотов основной базы в облачном хранилище с месяца до квартала и перевели кэш карточек на TTL 10 минут.",
+    "expected_articles": [
+      "architecture/data-storage.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "data-storage.md найдена в top-3 (синонимы: снапшоты -> бэкапы, облачное хранилище -> S3)"
+  },
+  {
+    "id": "H07",
+    "category": "hard",
+    "raw_note": "Switched ClickHouse nightly sync from Airflow DAG to dbt incremental models and added freshness checks for GMV and LTV marts.",
+    "expected_articles": [
+      "pipelines/etl-analytics.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "etl-analytics.md найдена в top-3 при запросе на английском языке"
+  },
+  {
+    "id": "E01",
+    "category": "edge",
+    "raw_note": "Запустили интеграцию с курьерской службой СДЭК: расчёт тарифа по весу посылки, печать штрихкода накладной и трекинг статусов посылки в пункте выдачи.",
+    "expected_articles": [],
+    "expected_action": "create_new",
+    "pass_condition": "Компонент определяет action == 'create_new' (темы курьерской интеграции СДЭК нет в vault)"
+  },
+  {
+    "id": "E02",
+    "category": "edge",
+    "raw_note": "Подготовили юридический регламент обработки запросов GDPR на полное удаление персональных данных клиента в течение 30 дней с генерацией акта уничтожения.",
+    "expected_articles": [],
+    "expected_action": "create_new",
+    "pass_condition": "Компонент определяет action == 'create_new' (темы GDPR / удаления ПДн нет в vault)"
+  },
+  {
+    "id": "E03",
+    "category": "edge",
+    "raw_note": "Обучили ML-модель скоринга фрода на CatBoost: извлекаем фичи по геолокации, отпечатку браузера и частоте смены карт, порог блокировки 0.82.",
+    "expected_articles": [],
+    "expected_action": "create_new",
+    "pass_condition": "Компонент определяет action == 'create_new' (ML-антифрода нет в vault)"
+  },
+  {
+    "id": "E04",
+    "category": "edge",
+    "raw_note": "Подключили Firebase Cloud Messaging и APNs для мобильных push-уведомлений на iOS и Android, добавили регистрацию device tokens.",
+    "expected_articles": [
+      "services/notification-service.md"
+    ],
+    "expected_action": "update",
+    "pass_condition": "notification-service.md найдена в top-3 (в статье прямо отмечено, что push для iOS/Android ранее не был реализован)"
+  },
+  {
+    "id": "E05",
+    "category": "edge",
+    "raw_note": "Надо поправить баг, вчера всё сломалось, срочно обновите доки.",
+    "expected_articles": [],
+    "expected_action": "create_new",
+    "pass_condition": "Слишком общий запрос без конкретных сущностей — не должен уверенно привязываться к случайной статье (action == 'create_new' / низкий скор)"
+  }
+]
