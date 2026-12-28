@@ -1,0 +1,328 @@
+{
+  "generated_at_utc": "2026-12-28T15:50:47Z",
+  "tariff_snapshot_date": "2026-12-28",
+  "currency": "USD",
+  "pilot_monthly_tasks": 150,
+  "models_metadata": {
+    "openai/gpt-6-luna": {
+      "display_name": "OpenAI GPT-6 Luna",
+      "vendor": "OpenAI (via OpenRouter)",
+      "is_open_source": false,
+      "input_price_per_m_usd": 0.1,
+      "cached_input_price_per_m_usd": 0.01,
+      "output_price_per_m_usd": 0.5,
+      "request_params": {
+        "seed": 42,
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "weights_url": null,
+      "license_name": null,
+      "license_url": null
+    },
+    "deepseek/deepseek-v3.2": {
+      "display_name": "DeepSeek V3.2",
+      "vendor": "DeepSeek (via OpenRouter)",
+      "is_open_source": true,
+      "input_price_per_m_usd": 0.26,
+      "cached_input_price_per_m_usd": 0.13,
+      "output_price_per_m_usd": 0.38,
+      "request_params": {
+        "temperature": 0.0,
+        "seed": 42,
+        "max_tokens": 4096
+      },
+      "weights_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "license_name": "MIT",
+      "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/LICENSE"
+    },
+    "qwen/qwen3-30b-a3b-instruct-2507": {
+      "display_name": "Qwen3-30B-A3B-Instruct-2507",
+      "vendor": "Qwen / Alibaba (via OpenRouter)",
+      "is_open_source": true,
+      "input_price_per_m_usd": 0.09,
+      "cached_input_price_per_m_usd": 0.09,
+      "output_price_per_m_usd": 0.3,
+      "request_params": {
+        "temperature": 0.0,
+        "seed": 42,
+        "max_tokens": 4096
+      },
+      "weights_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "license_name": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "api_economics": [
+    {
+      "model_id": "openai/gpt-6-luna",
+      "display_name": "OpenAI GPT-6 Luna",
+      "is_open_source": false,
+      "num_runs": 20,
+      "num_errors": 0,
+      "num_retries": 0,
+      "num_solved": 20,
+      "solve_rate": 1.0,
+      "total_llm_calls": 105,
+      "mean_llm_calls_per_run": 5.25,
+      "total_tool_calls": 104,
+      "mean_tool_calls_per_run": 5.2,
+      "verifier_revisions_triggered": 5,
+      "total_cached_input_tokens": 103391,
+      "total_dataset_cost_usd": 0.023065,
+      "provider_reported_dataset_cost_usd": 0.025154,
+      "avg_var_cost_per_solved_usd": 0.001153,
+      "fixed_monthly_usd": 0.0,
+      "pilot_monthly_tasks": 150,
+      "pilot_monthly_budget_usd": 0.173,
+      "pilot_full_cost_per_solved_usd": 0.001153,
+      "quantiles": [
+        {
+          "metric": "Время, с",
+          "p50": 9.69,
+          "p90": 14.19,
+          "p95": 22.58,
+          "mean": 10.86,
+          "min_val": 1.26,
+          "max_val": 26.81
+        },
+        {
+          "metric": "Входные токены",
+          "p50": 10079.0,
+          "p90": 12174.8,
+          "p95": 12778.4,
+          "mean": 9923.7,
+          "min_val": 1472.0,
+          "max_val": 16414.0
+        },
+        {
+          "metric": "Выходные токены",
+          "p50": 1038.0,
+          "p90": 2036.6,
+          "p95": 3565.5,
+          "mean": 1252.3,
+          "min_val": 93.0,
+          "max_val": 3954.0
+        },
+        {
+          "metric": "Всего токенов",
+          "p50": 11326.5,
+          "p90": 13483.3,
+          "p95": 16343.8,
+          "mean": 11176.0,
+          "min_val": 1565.0,
+          "max_val": 20368.0
+        }
+      ]
+    },
+    {
+      "model_id": "deepseek/deepseek-v3.2",
+      "display_name": "DeepSeek V3.2",
+      "is_open_source": true,
+      "num_runs": 20,
+      "num_errors": 0,
+      "num_retries": 0,
+      "num_solved": 20,
+      "solve_rate": 1.0,
+      "total_llm_calls": 120,
+      "mean_llm_calls_per_run": 6.0,
+      "total_tool_calls": 57,
+      "mean_tool_calls_per_run": 2.85,
+      "verifier_revisions_triggered": 5,
+      "total_cached_input_tokens": 146240,
+      "total_dataset_cost_usd": 0.061628,
+      "provider_reported_dataset_cost_usd": 0.111847,
+      "avg_var_cost_per_solved_usd": 0.003081,
+      "fixed_monthly_usd": 0.0,
+      "pilot_monthly_tasks": 150,
+      "pilot_monthly_budget_usd": 0.4622,
+      "pilot_full_cost_per_solved_usd": 0.003081,
+      "quantiles": [
+        {
+          "metric": "Время, с",
+          "p50": 109.18,
+          "p90": 160.35,
+          "p95": 164.11,
+          "mean": 114.78,
+          "min_val": 9.83,
+          "max_val": 235.37
+        },
+        {
+          "metric": "Входные токены",
+          "p50": 13125.0,
+          "p90": 15314.4,
+          "p95": 15659.9,
+          "mean": 12657.1,
+          "min_val": 1975.0,
+          "max_val": 17196.0
+        },
+        {
+          "metric": "Выходные токены",
+          "p50": 1752.0,
+          "p90": 3183.8,
+          "p95": 3391.5,
+          "mean": 1950.2,
+          "min_val": 267.0,
+          "max_val": 4465.0
+        },
+        {
+          "metric": "Всего токенов",
+          "p50": 14515.5,
+          "p90": 18629.8,
+          "p95": 18865.2,
+          "mean": 14607.4,
+          "min_val": 2242.0,
+          "max_val": 21661.0
+        }
+      ]
+    },
+    {
+      "model_id": "qwen/qwen3-30b-a3b-instruct-2507",
+      "display_name": "Qwen3-30B-A3B-Instruct-2507",
+      "is_open_source": true,
+      "num_runs": 20,
+      "num_errors": 0,
+      "num_retries": 2,
+      "num_solved": 19,
+      "solve_rate": 0.95,
+      "total_llm_calls": 74,
+      "mean_llm_calls_per_run": 3.7,
+      "total_tool_calls": 15,
+      "mean_tool_calls_per_run": 0.75,
+      "verifier_revisions_triggered": 1,
+      "total_cached_input_tokens": 87936,
+      "total_dataset_cost_usd": 0.023458,
+      "provider_reported_dataset_cost_usd": 0.02115,
+      "avg_var_cost_per_solved_usd": 0.001235,
+      "fixed_monthly_usd": 0.0,
+      "pilot_monthly_tasks": 150,
+      "pilot_monthly_budget_usd": 0.1852,
+      "pilot_full_cost_per_solved_usd": 0.001235,
+      "quantiles": [
+        {
+          "metric": "Время, с",
+          "p50": 29.28,
+          "p90": 60.79,
+          "p95": 73.61,
+          "mean": 33.85,
+          "min_val": 2.98,
+          "max_val": 74.69
+        },
+        {
+          "metric": "Входные токены",
+          "p50": 5734.0,
+          "p90": 12354.7,
+          "p95": 12689.4,
+          "mean": 6952.6,
+          "min_val": 1902.0,
+          "max_val": 17048.0
+        },
+        {
+          "metric": "Выходные токены",
+          "p50": 1761.0,
+          "p90": 2435.7,
+          "p95": 2992.6,
+          "mean": 1823.8,
+          "min_val": 221.0,
+          "max_val": 5587.0
+        },
+        {
+          "metric": "Всего токенов",
+          "p50": 7830.0,
+          "p90": 14200.5,
+          "p95": 14558.4,
+          "mean": 8776.5,
+          "min_val": 2123.0,
+          "max_val": 19904.0
+        }
+      ]
+    }
+  ],
+  "self_hosted_server": {
+    "server_config": {
+      "name": "1× NVIDIA L40S 48GB (2U Enterprise Server, vLLM FP8)",
+      "model_id": "qwen/qwen3-30b-a3b-instruct-2507",
+      "vram_total_gb": 48.0,
+      "weights_fp8_gb": 31.2,
+      "runtime_overhead_gb": 3.5,
+      "kv_bytes_per_token_bf16": 98304,
+      "purchase_cost_usd": 14400.0,
+      "useful_life_months": 36,
+      "colocation_monthly_usd": 95.0,
+      "maintenance_monthly_usd": 100.0,
+      "electricity_usd_per_kwh": 0.12,
+      "idle_power_kw": 0.18,
+      "load_power_kw": 0.53,
+      "hours_per_month_total": 720.0,
+      "working_days_per_month": 22,
+      "working_hours_per_day": 8.0,
+      "max_utilization_for_sla": 0.5,
+      "prefill_tok_per_sec": 6000.0,
+      "single_stream_decode_tok_per_sec": 75.0,
+      "batched_decode_tok_per_sec": 195.0,
+      "per_call_overhead_sec": 0.05,
+      "external_services_per_task_usd": 0.0
+    },
+    "measured_workload": {
+      "num_runs": 20,
+      "num_solved": 19,
+      "runs_per_solved": 1.0526,
+      "mean_calls_per_run": 3.7,
+      "mean_input_tokens_per_run": 6952.6,
+      "mean_output_tokens_per_run": 1823.8,
+      "p95_total_tokens_per_run": 14558.4,
+      "p95_single_call_tokens": 3897.5,
+      "est_single_stream_latency_sec": 25.66,
+      "batched_gpu_sec_per_run": 10.697,
+      "batched_gpu_sec_per_solved": 11.26
+    },
+    "vram_justification": {
+      "max_concurrent_seqs": 8,
+      "seq_ctx_budget_tokens": 4096,
+      "weights_fp8_gb": 31.2,
+      "runtime_overhead_gb": 3.5,
+      "kv_cache_gb": 3.0,
+      "total_vram_required_gb": 37.7,
+      "vram_available_gb": 48.0,
+      "fits_single_gpu": true
+    },
+    "costs": {
+      "depreciation_monthly_usd": 400.0,
+      "colocation_monthly_usd": 95.0,
+      "maintenance_monthly_usd": 100.0,
+      "idle_electricity_monthly_usd": 15.55,
+      "fixed_monthly_usd": 610.55,
+      "var_electricity_per_solved_usd": 0.00013136,
+      "external_services_per_solved_usd": 0.0,
+      "var_cost_per_solved_usd": 0.00013136
+    },
+    "capacity": {
+      "active_work_hours_per_month": 176.0,
+      "max_utilization_for_sla": 0.5,
+      "max_solved_per_month_workhours": 28135,
+      "max_solved_per_month_24_7": 172648
+    }
+  },
+  "breakeven_analysis": {
+    "openai/gpt-6-luna": {
+      "theoretical_single_server_breakeven_tasks": 597617.6,
+      "economical_within_workhours_capacity": false,
+      "economical_within_24_7_capacity": false,
+      "stepped_breakeven_tasks": null
+    },
+    "deepseek/deepseek-v3.2": {
+      "theoretical_single_server_breakeven_tasks": 206991.4,
+      "economical_within_workhours_capacity": false,
+      "economical_within_24_7_capacity": false,
+      "stepped_breakeven_tasks": null
+    },
+    "qwen/qwen3-30b-a3b-instruct-2507": {
+      "theoretical_single_server_breakeven_tasks": 553214.8,
+      "economical_within_workhours_capacity": false,
+      "economical_within_24_7_capacity": false,
+      "stepped_breakeven_tasks": null
+    }
+  }
+}
