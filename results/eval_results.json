@@ -1,0 +1,536 @@
+{
+  "total_cases": 20,
+  "update_cases": 16,
+  "no_match_cases": 4,
+  "top_k": 3,
+  "min_score_threshold": 0.3,
+  "metrics": {
+    "hit_rate_at_k": 1.0,
+    "recall_at_k": 0.9062,
+    "recall_with_wikilinks": 1.0,
+    "mrr": 0.9375,
+    "no_match_accuracy": 0.75,
+    "action_accuracy": 0.95,
+    "overall_pass_rate": 0.95
+  },
+  "by_category": {
+    "typical": {
+      "total": 8,
+      "passed": 8
+    },
+    "hard": {
+      "total": 7,
+      "passed": 7
+    },
+    "edge": {
+      "total": 5,
+      "passed": 4
+    }
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "category": "typical",
+      "raw_note": "Обновили время жизни access-токена в auth-service с 15 до 10 минут и добавили новую роль auditor в RBAC.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.6868,
+      "expected_articles": [
+        "services/auth-service.md"
+      ],
+      "top_articles": [
+        "services/auth-service.md",
+        "architecture/system-overview.md",
+        "services/catalog-service.md"
+      ],
+      "linked_articles": [
+        "architecture/api-gateway.md",
+        "onboarding/onboarding-checklist.md",
+        "architecture/data-storage.md",
+        "pipelines/order-pipeline.md",
+        "services/billing-service.md",
+        "services/notification-service.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "category": "typical",
+      "raw_note": "В биллинге добавили поддержку частичного возврата (partial refund) через ЮKassa с обязательным Idempotency-Key.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.6637,
+      "expected_articles": [
+        "services/billing-service.md"
+      ],
+      "top_articles": [
+        "services/billing-service.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "pipelines/order-pipeline.md",
+        "services/notification-service.md",
+        "tech-debt/retry-policy-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "category": "typical",
+      "raw_note": "Перенесли время запуска ночного Airflow DAG выгрузки в ClickHouse с 03:00 на 02:30 UTC и добавили витрину удержания.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.6474,
+      "expected_articles": [
+        "pipelines/etl-analytics.md"
+      ],
+      "top_articles": [
+        "pipelines/etl-analytics.md",
+        "architecture/data-storage.md"
+      ],
+      "linked_articles": [
+        "services/billing-service.md",
+        "architecture/system-overview.md",
+        "services/catalog-service.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "category": "typical",
+      "raw_note": "В GitHub Actions добавили шаг проверки уязвимостей Docker-образа через Trivy перед выкаткой на staging.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.6242,
+      "expected_articles": [
+        "pipelines/ci-cd-deploy.md"
+      ],
+      "top_articles": [
+        "pipelines/ci-cd-deploy.md",
+        "onboarding/onboarding-checklist.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "linked_articles": [
+        "onboarding/incident-runbook.md",
+        "onboarding/monitoring-alerts.md",
+        "services/auth-service.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "category": "typical",
+      "raw_note": "Увеличили время резерва товаров на складе в catalog-service с 15 до 20 минут при оформлении заказа.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.637,
+      "expected_articles": [
+        "services/catalog-service.md"
+      ],
+      "top_articles": [
+        "services/catalog-service.md",
+        "architecture/data-storage.md",
+        "pipelines/order-pipeline.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "category": "typical",
+      "raw_note": "Поменяли провайдера транзакционных писем с Postmark на Resend и увеличили число попыток в retry-очереди уведомлений до 5.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.4736,
+      "expected_articles": [
+        "services/notification-service.md"
+      ],
+      "top_articles": [
+        "services/billing-service.md",
+        "services/notification-service.md",
+        "tech-debt/retry-policy-debt.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "pipelines/order-pipeline.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 0.5,
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "category": "typical",
+      "raw_note": "Уточнили SLO по P95 времени ответа checkout до 350 мс и добавили новый дашборд в Grafana.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.6521,
+      "expected_articles": [
+        "onboarding/monitoring-alerts.md"
+      ],
+      "top_articles": [
+        "onboarding/monitoring-alerts.md"
+      ],
+      "linked_articles": [
+        "onboarding/incident-runbook.md",
+        "pipelines/ci-cd-deploy.md",
+        "tech-debt/retry-policy-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "category": "typical",
+      "raw_note": "Для новых бэкендеров заменили WireGuard VPN на Tailscale и обновили команду сидирования БД в docker compose.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.4209,
+      "expected_articles": [
+        "onboarding/onboarding-checklist.md"
+      ],
+      "top_articles": [
+        "onboarding/onboarding-checklist.md",
+        "architecture/data-storage.md",
+        "pipelines/ci-cd-deploy.md"
+      ],
+      "linked_articles": [
+        "services/auth-service.md",
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "services/catalog-service.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "H01",
+      "category": "hard",
+      "raw_note": "Наконец закрыли задачу с падением мобилки на главном экране из-за 429 ошибок: заменили скользящее окно в Kong на token bucket с отдельными лимитами на чтение и запись.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.4258,
+      "expected_articles": [
+        "architecture/api-gateway.md",
+        "tech-debt/rate-limit-debt.md"
+      ],
+      "top_articles": [
+        "tech-debt/rate-limit-debt.md",
+        "architecture/api-gateway.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "services/auth-service.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "H02",
+      "category": "hard",
+      "raw_note": "Починили потерю колбэков от платёжного шлюза при 502/504: теперь события уходят в асинхронную очередь с экспоненциальной задержкой и DLQ, а в Графану повесили алерт на непустую очередь.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.498,
+      "expected_articles": [
+        "tech-debt/retry-policy-debt.md",
+        "services/billing-service.md"
+      ],
+      "top_articles": [
+        "tech-debt/retry-policy-debt.md",
+        "architecture/data-storage.md",
+        "services/notification-service.md"
+      ],
+      "linked_articles": [
+        "onboarding/monitoring-alerts.md",
+        "services/billing-service.md",
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "services/catalog-service.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "H03",
+      "category": "hard",
+      "raw_note": "Разбили гигантскую таблицу истории статусов заказов на месячные секции, а старые данные старше года начали складывать в холодный S3-бакет.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.4325,
+      "expected_articles": [
+        "tech-debt/db-sharding-debt.md",
+        "architecture/data-storage.md"
+      ],
+      "top_articles": [
+        "tech-debt/db-sharding-debt.md",
+        "pipelines/order-pipeline.md",
+        "pipelines/etl-analytics.md"
+      ],
+      "linked_articles": [
+        "architecture/data-storage.md",
+        "architecture/system-overview.md",
+        "services/billing-service.md",
+        "services/catalog-service.md",
+        "services/notification-service.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "H04",
+      "category": "hard",
+      "raw_note": "Добавили промежуточный статус PACKING между оплатой и отправкой курьеру, теперь клиенту уходит отдельное сообщение в Телеграм, когда заказ собран.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.4256,
+      "expected_articles": [
+        "pipelines/order-pipeline.md",
+        "services/notification-service.md"
+      ],
+      "top_articles": [
+        "services/notification-service.md",
+        "services/billing-service.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "pipelines/order-pipeline.md",
+        "pipelines/etl-analytics.md",
+        "tech-debt/retry-policy-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "H05",
+      "category": "hard",
+      "raw_note": "Ускорили разбор ночных аварий: дежурный должен реагировать на критические поломки за 5 минут, а отчёт по итогам без поиска виноватых нужно сдать за сутки.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.4538,
+      "expected_articles": [
+        "onboarding/incident-runbook.md"
+      ],
+      "top_articles": [
+        "onboarding/monitoring-alerts.md",
+        "onboarding/incident-runbook.md",
+        "services/billing-service.md"
+      ],
+      "linked_articles": [
+        "pipelines/ci-cd-deploy.md",
+        "tech-debt/retry-policy-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 0.5,
+      "passed": true
+    },
+    {
+      "id": "H06",
+      "category": "hard",
+      "raw_note": "Увеличили срок хранения снапшотов основной базы в облачном хранилище с месяца до квартала и перевели кэш карточек на TTL 10 минут.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.5021,
+      "expected_articles": [
+        "architecture/data-storage.md"
+      ],
+      "top_articles": [
+        "architecture/data-storage.md",
+        "services/catalog-service.md",
+        "services/auth-service.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "tech-debt/db-sharding-debt.md",
+        "pipelines/order-pipeline.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "H07",
+      "category": "hard",
+      "raw_note": "Switched ClickHouse nightly sync from Airflow DAG to dbt incremental models and added freshness checks for GMV and LTV marts.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.5006,
+      "expected_articles": [
+        "pipelines/etl-analytics.md"
+      ],
+      "top_articles": [
+        "pipelines/etl-analytics.md",
+        "architecture/data-storage.md"
+      ],
+      "linked_articles": [
+        "services/billing-service.md",
+        "architecture/system-overview.md",
+        "services/catalog-service.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "E01",
+      "category": "edge",
+      "raw_note": "Запустили интеграцию с курьерской службой СДЭК: расчёт тарифа по весу посылки, печать штрихкода накладной и трекинг статусов посылки в пункте выдачи.",
+      "expected_action": "create_new",
+      "predicted_action": "create_new",
+      "confidence": 0.0427,
+      "expected_articles": [],
+      "top_articles": [],
+      "linked_articles": [],
+      "hit_at_k": null,
+      "recall_at_k": null,
+      "recall_with_links": null,
+      "reciprocal_rank": null,
+      "passed": true
+    },
+    {
+      "id": "E02",
+      "category": "edge",
+      "raw_note": "Подготовили юридический регламент обработки запросов GDPR на полное удаление персональных данных клиента в течение 30 дней с генерацией акта уничтожения.",
+      "expected_action": "create_new",
+      "predicted_action": "update",
+      "confidence": 0.4222,
+      "expected_articles": [],
+      "top_articles": [
+        "onboarding/incident-runbook.md",
+        "architecture/data-storage.md",
+        "tech-debt/rate-limit-debt.md"
+      ],
+      "linked_articles": [
+        "onboarding/monitoring-alerts.md",
+        "pipelines/ci-cd-deploy.md",
+        "architecture/system-overview.md",
+        "pipelines/etl-analytics.md",
+        "services/catalog-service.md",
+        "tech-debt/db-sharding-debt.md"
+      ],
+      "hit_at_k": null,
+      "recall_at_k": null,
+      "recall_with_links": null,
+      "reciprocal_rank": null,
+      "passed": false
+    },
+    {
+      "id": "E03",
+      "category": "edge",
+      "raw_note": "Обучили ML-модель скоринга фрода на CatBoost: извлекаем фичи по геолокации, отпечатку браузера и частоте смены карт, порог блокировки 0.82.",
+      "expected_action": "create_new",
+      "predicted_action": "create_new",
+      "confidence": 0.2719,
+      "expected_articles": [],
+      "top_articles": [],
+      "linked_articles": [],
+      "hit_at_k": null,
+      "recall_at_k": null,
+      "recall_with_links": null,
+      "reciprocal_rank": null,
+      "passed": true
+    },
+    {
+      "id": "E04",
+      "category": "edge",
+      "raw_note": "Подключили Firebase Cloud Messaging и APNs для мобильных push-уведомлений на iOS и Android, добавили регистрацию device tokens.",
+      "expected_action": "update",
+      "predicted_action": "update",
+      "confidence": 0.5982,
+      "expected_articles": [
+        "services/notification-service.md"
+      ],
+      "top_articles": [
+        "services/notification-service.md",
+        "architecture/api-gateway.md",
+        "onboarding/incident-runbook.md"
+      ],
+      "linked_articles": [
+        "architecture/system-overview.md",
+        "pipelines/order-pipeline.md",
+        "services/billing-service.md",
+        "services/auth-service.md",
+        "tech-debt/rate-limit-debt.md"
+      ],
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "recall_with_links": 1.0,
+      "reciprocal_rank": 1.0,
+      "passed": true
+    },
+    {
+      "id": "E05",
+      "category": "edge",
+      "raw_note": "Надо поправить баг, вчера всё сломалось, срочно обновите доки.",
+      "expected_action": "create_new",
+      "predicted_action": "create_new",
+      "confidence": 0.0382,
+      "expected_articles": [],
+      "top_articles": [],
+      "linked_articles": [],
+      "hit_at_k": null,
+      "recall_at_k": null,
+      "recall_with_links": null,
+      "reciprocal_rank": null,
+      "passed": true
+    }
+  ]
+}

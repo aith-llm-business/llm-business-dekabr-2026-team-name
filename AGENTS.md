@@ -30,7 +30,17 @@
 
 ## Работа с репозиторием
 
-- По мере появления кода добавляй сюда список ключевых файлов и команд проверки перед коммитом.
+- Ключевые файлы компонента сборки контекста (Чекпоинт №2):
+  - `src/context_builder/vault.py` — парсер Obsidian vault (секции `##`, контекстный префикс, граф `[[wikilinks]]`).
+  - `src/context_builder/retriever.py` — гибридный поиск (BM25 + char n-gram TF-IDF + 1-hop `[[wikilinks]]` + порог `create_new`).
+  - `src/context_builder/cli.py` — CLI для ручной проверки на одной заметке.
+  - `src/eval/run_eval.py` — замер метрик (`Hit Rate@3`, `Recall@3`, `Recall + wikilinks`, `MRR`, `No-Match Accuracy`).
+  - `data/sample_vault/` и `data/golden_set.json` — тестовый Obsidian vault (16 статей) и эталонный набор (20 кейсов).
+  - `docs/checkpoint-2-report.md` и `results/eval_results.json` — отчёт и результаты замеров.
+  - `tests/test_context_builder.py` — юнит-тесты.
+- Команды проверки перед коммитом:
+  - `python3 -m pytest -q`
+  - `python3 -m src.eval.run_eval`
 - Инструкции по локальному запуску поддерживай в [README.md](README.md).
 - Ключи и токены храни только в локальном `.env` (не коммить его). В `.env.example` оставляй только имена переменных и безопасные заглушки.
 - Не ломай шаг подтверждения человеком (human-in-the-loop) при записи в Obsidian vault.
