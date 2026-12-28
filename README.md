@@ -93,3 +93,26 @@ python3 -m src.eval.run_eval
 ```bash
 python3 -m src.context_builder.cli "Обновили время жизни access-токена в auth-service"
 ```
+
+## Экономика LLM-пайплайна (Чекпоинт №3)
+
+Поверх компонента сборки контекста реализован мультиагентный LLM-пайплайн с памятью проекта (`data/project_memory.md`), самостоятельной навигацией по `[[wikilinks]]`/`backlinks` через tool calling и агентом-Верификатором `unified diff` (`src/pipeline.py`, `src/economics.py`, `src/run_checkpoint3.py`). Проведено сравнение 3 моделей через OpenRouter API (`openai/gpt-6-luna`, `deepseek/deepseek-v3.2`, `qwen/qwen3-30b-a3b-instruct-2507`) и расчёт TCO собственного GPU-сервера (`1× NVIDIA L40S 48GB`, `vLLM FP8`).
+
+- Подробный отчёт с квантилями, расчётом стоимости, TCO сервера и решением для пилота: [docs/checkpoint-3-report.md](docs/checkpoint-3-report.md)
+- Журнал всех 60 запусков с детализацией каждого HTTP-вызова: [results/runs_log.jsonl](results/runs_log.jsonl)
+- Сводные метрики и экономика (JSON): [results/checkpoint3_summary.json](results/checkpoint3_summary.json)
+- График сравнения полных месячных расходов API и сервера: [results/cost_vs_load.png](results/cost_vs_load.png)
+
+### Запуск пайплайна и пересчёт экономики
+
+Пересчёт статистики и графика по сохранённому журналу (без вызовов API):
+
+```bash
+python3 -m src.run_checkpoint3 --from-log
+```
+
+Полный прогон 20 запросов × 3 модели через OpenRouter API (укажите `OPENROUTER_API_KEY` в локальном `.env`):
+
+```bash
+python3 -m src.run_checkpoint3 --parallel-models --case-workers 3
+```

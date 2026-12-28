@@ -38,9 +38,17 @@
   - `data/sample_vault/` и `data/golden_set.json` — тестовый Obsidian vault (16 статей) и эталонный набор (20 кейсов).
   - `docs/checkpoint-2-report.md` и `results/eval_results.json` — отчёт и результаты замеров.
   - `tests/test_context_builder.py` — юнит-тесты.
+- Ключевые файлы экономики LLM-пайплайна (Чекпоинт №3):
+  - `data/project_memory.md` — паспорт проекта OrderFlow (кэшируемая память системы и каноническая терминология).
+  - `src/pipeline.py` — мультиагентный пайплайн через OpenRouter (Навигатор с tool calling по поиску и `[[wikilinks]]`/`backlinks` + Редактор + Верификатор diff с циклом доработки), учёт токенов, кэша и ретраев.
+  - `src/economics.py` — расчёт квантилей (`p50/p90/p95`), стоимости решённой задачи по API, TCO и мощности собственного сервера (`1× L40S 48GB`) и график.
+  - `src/run_checkpoint3.py` — CLI прогона 3 моделей и пересчёта таблиц/графика (`--from-log`).
+  - `docs/checkpoint-3-report.md`, `results/runs_log.jsonl`, `results/checkpoint3_summary.json`, `results/cost_vs_load.png` — отчёт, журнал вызовов, сводка и график.
+  - `tests/test_checkpoint3.py` — юнит-тесты пайплайна и экономических расчётов.
 - Команды проверки перед коммитом:
   - `python3 -m pytest -q`
   - `python3 -m src.eval.run_eval`
+  - `python3 -m src.run_checkpoint3 --from-log`
 - Инструкции по локальному запуску поддерживай в [README.md](README.md).
 - Ключи и токены храни только в локальном `.env` (не коммить его). В `.env.example` оставляй только имена переменных и безопасные заглушки.
 - Не ломай шаг подтверждения человеком (human-in-the-loop) при записи в Obsidian vault.
